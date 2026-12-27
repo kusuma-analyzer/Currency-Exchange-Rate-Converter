@@ -1,0 +1,589 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Convert currencies, explore historical exchange rates and track your favourite currency pairs.">
+
+    <meta name="author" content="Your Name">
+
+    <title>Currency Exchange Rate Converter</title>
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+
+    <!-- JavaScript Module -->
+    <script type="module" src="./js/app.js"></script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+
+        <div class="container header-container">
+
+            <a href="./index.html" class="logo">
+                <span class="logo-icon">↔</span>
+                <span>Currency<span class="logo-highlight">X</span></span>
+            </a>
+
+            <nav class="navigation" aria-label="Main navigation">
+
+                <a href="#converter" class="nav-link">Converter</a>
+
+                <a href="#trends" class="nav-link">Trends</a>
+
+                <a href="#watchlist" class="nav-link">Watchlist</a>
+
+                <a href="#history" class="nav-link">History</a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero">
+
+            <div class="container">
+
+                <p class="eyebrow">SMART CURRENCY CONVERSION</p>
+
+                <h1>
+                    Exchange currencies.
+                    <span>Explore the rates.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Convert currencies, follow exchange rate trends
+                    and keep track of your favourite currency pairs
+                    in one place.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Currency Converter -->
+        <section id="converter" class="section converter-section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p class="eyebrow">CURRENCY CONVERTER</p>
+
+                    <h2>Convert your money</h2>
+
+                    <p>Check exchange rates between different currencies.</p>
+
+                </div>
+
+
+                <div class="converter-card">
+
+                    <form id="converter-form">
+
+                        <div class="currency-inputs">
+
+                            <!-- Amount -->
+                            <div class="input-group">
+
+                                <label for="amount">Amount</label>
+
+                                <input
+                                    type="number"
+                                    id="amount"
+                                    name="amount"
+                                    min="0"
+                                    step="any"
+                                    value="100"
+                                    placeholder="Enter amount"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <!-- From Currency -->
+                            <div class="input-group">
+
+                                <label for="from-currency">From</label>
+
+                                <select
+                                    id="from-currency"
+                                    name="fromCurrency"
+                                    required
+                                >
+
+                                    <option value="USD">USD - US Dollar</option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- Swap Button -->
+                            <button
+                                type="button"
+                                id="swap-button"
+                                class="swap-button"
+                                aria-label="Swap currencies"
+                                title="Swap currencies"
+                            >
+                                ⇄
+                            </button>
+
+
+                            <!-- To Currency -->
+                            <div class="input-group">
+
+                                <label for="to-currency">To</label>
+
+                                <select
+                                    id="to-currency"
+                                    name="toCurrency"
+                                    required
+                                >
+
+                                    <option value="INR">INR - Indian Rupee</option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Quick Amount Buttons -->
+                        <div class="quick-amounts">
+
+                            <span>Quick amounts:</span>
+
+                            <button type="button" class="amount-chip" data-amount="100">
+                                100
+                            </button>
+
+                            <button type="button" class="amount-chip" data-amount="500">
+                                500
+                            </button>
+
+                            <button type="button" class="amount-chip" data-amount="1000">
+                                1,000
+                            </button>
+
+                            <button type="button" class="amount-chip" data-amount="10000">
+                                10,000
+                            </button>
+
+                        </div>
+
+
+                        <!-- Convert Button -->
+                        <button type="submit" id="convert-button" class="primary-button">
+                            Convert Currency
+                        </button>
+
+                    </form>
+
+
+                    <!-- Conversion Result -->
+                    <div id="conversion-result" class="result-card" aria-live="polite">
+
+                        <p class="result-label">Converted Amount</p>
+
+                        <h2 id="result-amount">--</h2>
+
+                        <p id="exchange-rate">
+                            Select currencies to view the exchange rate.
+                        </p>
+
+                        <div class="rate-information">
+
+                            <span id="rate-source">Source: Waiting for data</span>
+
+                            <span id="last-updated">Not updated yet</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Rate Freshness -->
+                    <div class="freshness-container">
+
+                        <span id="freshness-indicator" class="freshness-indicator">
+                            Checking rate status...
+                        </span>
+
+                        <p id="rate-disclaimer">
+                            Exchange rates are indicative reference rates
+                            and may not represent real-time interbank prices.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Historical Exchange Rate Trends -->
+        <section id="trends" class="section trends-section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p class="eyebrow">MARKET OVERVIEW</p>
+
+                    <h2>Exchange Rate Trends</h2>
+
+                    <p>Explore historical exchange rate movements.</p>
+
+                </div>
+
+
+                <div class="trend-card">
+
+                    <div class="trend-header">
+
+                        <div>
+                            <h3>Historical Rate Chart</h3>
+
+                            <p id="trend-pair">USD / INR</p>
+                        </div>
+
+
+                        <!-- Historical Period Selection -->
+                        <div class="period-selector">
+
+                            <button
+                                type="button"
+                                class="period-button active"
+                                data-period="30"
+                            >
+                                30D
+                            </button>
+
+                            <button
+                                type="button"
+                                class="period-button"
+                                data-period="90"
+                            >
+                                90D
+                            </button>
+
+                            <button
+                                type="button"
+                                class="period-button"
+                                data-period="365"
+                            >
+                                1Y
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Chart -->
+                    <div class="chart-container">
+
+                        <canvas
+                            id="exchange-chart"
+                            role="img"
+                            aria-label="Historical exchange rate trend chart"
+                        ></canvas>
+
+                    </div>
+
+
+                    <!-- Historical Statistics -->
+                    <div class="statistics-grid">
+
+                        <div class="stat-card">
+                            <p>Minimum Rate</p>
+                            <h3 id="minimum-rate">--</h3>
+                        </div>
+
+                        <div class="stat-card">
+                            <p>Maximum Rate</p>
+                            <h3 id="maximum-rate">--</h3>
+                        </div>
+
+                        <div class="stat-card">
+                            <p>Average Rate</p>
+                            <h3 id="average-rate">--</h3>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Watchlist -->
+        <section id="watchlist" class="section watchlist-section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p class="eyebrow">YOUR FAVOURITES</p>
+
+                    <h2>Currency Watchlist</h2>
+
+                    <p>Keep track of your favourite currency pairs.</p>
+
+                </div>
+
+
+                <div class="watchlist-card">
+
+                    <div class="watchlist-controls">
+
+                        <div class="input-group">
+
+                            <label for="watch-from">Base Currency</label>
+
+                            <select id="watch-from">
+                                <option value="USD">USD</option>
+                            </select>
+
+                        </div>
+
+
+                        <div class="input-group">
+
+                            <label for="watch-to">Target Currency</label>
+
+                            <select id="watch-to">
+                                <option value="INR">INR</option>
+                            </select>
+
+                        </div>
+
+
+                        <button
+                            type="button"
+                            id="add-watchlist"
+                            class="primary-button"
+                        >
+                            + Add Pair
+                        </button>
+
+                    </div>
+
+
+                    <div id="watchlist-container" class="watchlist-container">
+
+                        <p class="empty-message">
+                            No favourite currency pairs yet.
+                            Add a pair to start tracking it.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Manual Rate Override -->
+        <section id="manual-rate" class="section manual-section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p class="eyebrow">CUSTOM CONVERSION</p>
+
+                    <h2>Manual Exchange Rate</h2>
+
+                    <p>Enter your own rate for a custom calculation.</p>
+
+                </div>
+
+
+                <div class="manual-card">
+
+                    <form id="manual-rate-form">
+
+                        <div class="input-group">
+
+                            <label for="manual-rate-value">
+                                Custom Exchange Rate
+                            </label>
+
+                            <input
+                                type="number"
+                                id="manual-rate-value"
+                                min="0"
+                                step="any"
+                                placeholder="Enter your exchange rate"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="manual-actions">
+
+                            <button type="submit" class="primary-button">
+                                Apply Custom Rate
+                            </button>
+
+                            <button
+                                type="button"
+                                id="reset-manual-rate"
+                                class="secondary-button"
+                            >
+                                Use API Rate
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <p id="manual-rate-status" aria-live="polite">
+                        Currently using the API exchange rate.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Conversion History -->
+        <section id="history" class="section history-section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p class="eyebrow">YOUR ACTIVITY</p>
+
+                    <h2>Conversion History</h2>
+
+                    <p>Review your previous currency conversions.</p>
+
+                </div>
+
+
+                <div class="history-card">
+
+                    <div class="history-header">
+
+                        <h3>Recent Conversions</h3>
+
+                        <button
+                            type="button"
+                            id="clear-history"
+                            class="secondary-button"
+                        >
+                            Clear History
+                        </button>
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+                                    <th>Date</th>
+                                    <th>From</th>
+                                    <th>To</th>
+                                    <th>Exchange Rate</th>
+                                    <th>Result</th>
+                                    <th>Source</th>
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody id="history-table-body">
+
+                                <tr>
+                                    <td colspan="6" class="empty-message">
+                                        No conversion history available.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="footer-content">
+
+                <a href="./index.html" class="logo">
+                    Currency<span class="logo-highlight">X</span>
+                </a>
+
+                <p>
+                    Making currency conversion simpler and more accessible.
+                </p>
+
+                <p class="footer-disclaimer">
+                    Exchange rates are indicative reference rates,
+                    not financial advice or guaranteed trading prices.
+                </p>
+
+                <p class="copyright">
+                    &copy; 2026 Currency Exchange Rate Converter.
+                    All rights reserved.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
